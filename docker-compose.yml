@@ -1,0 +1,34 @@
+services:
+  tailscale:
+    image: tailscale/tailscale:stable
+    container_name: smokeping-tailscale
+    hostname: ${TS_HOSTNAME:-smokeping}
+    restart: unless-stopped
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY:?set TS_AUTHKEY in .env}
+      - TS_AUTH_ONCE=true
+      - TS_ACCEPT_DNS=true
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=false
+    volumes:
+      - ./tailscale/state:/var/lib/tailscale
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    ports:
+      - "${SMOKEPING_LOCAL_BIND:-127.0.0.1}:${SMOKEPING_LOCAL_PORT:-8080}:80"
+
+  smokeping:
+    image: lscr.io/linuxserver/smokeping:latest
+    container_name: smokeping
+    restart: unless-stopped
+    depends_on:
+      - tailscale
+    network_mode: service:tailscale
+    environment:
+      - TZ=${TZ:-Asia/Tokyo}
+    volumes:
+      - ./smokeping/config:/config
+      - ./smokeping/data:/data
