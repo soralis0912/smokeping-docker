@@ -20,10 +20,10 @@ docker compose up -d
 
 ## Access
 
-ローカル確認:
+Tailnet に HTTP で出す場合:
 
-```text
-http://127.0.0.1:34261/smokeping/smokeping.cgi
+```bash
+docker compose exec tailscale tailscale serve --bg --http=80 http://127.0.0.1:80
 ```
 
 Tailnet から:
@@ -33,6 +33,13 @@ http://smokeping:80/smokeping/smokeping.cgi
 ```
 
 `smokeping` の部分は `.env` の `TS_HOSTNAME` に合わせてください。MagicDNS を使わない場合は Tailscale 管理画面に出る `100.x.y.z` の IP を使います。
+
+転送設定の確認と解除:
+
+```bash
+docker compose exec tailscale tailscale serve status
+docker compose exec tailscale tailscale serve reset
+```
 
 ## Add Targets
 

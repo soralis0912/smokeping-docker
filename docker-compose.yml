@@ -17,8 +17,6 @@ services:
       - NET_RAW
     devices:
       - /dev/net/tun:/dev/net/tun
-    ports:
-      - "${SMOKEPING_LOCAL_BIND:-127.0.0.1}:${SMOKEPING_LOCAL_PORT:-34261}:80"
 
   smokeping:
     image: lscr.io/linuxserver/smokeping:latest
