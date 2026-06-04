@@ -23,7 +23,7 @@ docker compose up -d
 ローカル確認:
 
 ```text
-http://127.0.0.1:8080/smokeping/smokeping.cgi
+http://127.0.0.1:34261/smokeping/smokeping.cgi
 ```
 
 Tailnet から:
