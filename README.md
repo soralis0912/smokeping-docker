@@ -23,7 +23,7 @@ docker compose up -d
 Tailnet に HTTP で出す場合:
 
 ```bash
-docker compose exec tailscale tailscale serve --bg --http=80 http://127.0.0.1:80
+docker compose exec tailscale tailscale serve --bg --http=80 'http://[::1]:80'
 ```
 
 Tailnet から:
