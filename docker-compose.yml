@@ -17,6 +17,8 @@ services:
       - NET_RAW
     devices:
       - /dev/net/tun:/dev/net/tun
+    sysctls:
+      - net.ipv6.bindv6only=0
 
   smokeping:
     image: lscr.io/linuxserver/smokeping:latest
